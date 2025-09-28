@@ -1,0 +1,23 @@
+version: 0.1
+
+components:
+  - name: drf-service
+    type: service
+    source:
+      type: git
+      url: "https://github.com/wahidcodes/rammpangaligal2.git"
+      branch: main
+    build:
+      type: python
+      runtime: "python:3.11"
+      entrypoint: "bash -c 'python manage.py migrate && gunicorn dataCollection.wsgi:application --bind 0.0.0.0:$PORT'"
+    endpoints:
+      - name: drf-api
+        port: 0
+        type: REST
+        networkVisibility: Public
+    env:
+      - name: DJANGO_SETTINGS_MODULE
+        value: "dataCollection.settings"
+      - name: DEBUG
+        value: "True"
