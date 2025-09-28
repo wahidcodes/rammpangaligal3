@@ -12,6 +12,7 @@ from .models import ExtraInfo
 from django.contrib.auth import get_user_model
 
 class HelloView(APIView):
+    permission_classes = [AllowAny]
     def get(self, request):
         return Response({"message": "Hello Choreo!"})
 
